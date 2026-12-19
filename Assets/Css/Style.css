@@ -1,0 +1,275 @@
+/* ==========================================================
+   CV en ligne - feuille de style
+   Titres(H1,etc) : Lato (Google Fonts, importé dans le HTML)
+   Contenus : Raleway (importé ici avec @font-face)
+   ========================================================== */
+
+/* ---------- Polices Raleway (normal, gras, italique) ---------- */
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/Raleway-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/Raleway-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/Raleway-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ---------- Couleurs ---------- */
+:root {
+  --turquoise: #17abb3;
+  --texte: #333333;
+  --survol: #e3e3e3;
+  --fond-gauche: #f5f5f5;
+  --blanc: #ffffff;
+}
+
+/* ---------- Base ---------- */
+/* Marges internes et bordures comprises dans les largeurs et hauteurs */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Les tailles en rem s'adaptent au réglage du navigateur */
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: "Raleway", sans-serif;
+  font-size: 0.875rem;
+  color: var(--texte);
+  background-color: var(--survol);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Lato", sans-serif;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Page : 1160px, centrée ---------- */
+.cv {
+  width: 1160px;
+  margin: 0 auto;
+  background-color: var(--blanc);
+}
+
+/* ---------- En-tête ---------- */
+.cv-header {
+  display: flex;
+  align-items: center;
+  background-color: var(--turquoise);
+  color: var(--blanc);
+  padding: 2rem 0;
+}
+
+.photo {
+  width: 30%;
+  display: flex;
+  justify-content: center;
+}
+
+.photo img {
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--blanc);
+  cursor: zoom-in; /* Effet n°2 : le pointeur indique le zoom */
+}
+
+.identite {
+  width: 70%;
+  text-align: center;
+  padding-right: 4rem;
+}
+
+.identite h1 {
+  font-size: 2.5rem;
+}
+
+.poste {
+  font-family: "Lato", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  font-size: 0.8125rem;
+}
+
+.contacts li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contacts a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Corps : 2 colonnes ---------- */
+.cv-corps {
+  display: flex;
+}
+
+.colonne-gauche {
+  width: 30%;
+  background-color: var(--fond-gauche);
+  padding: 2rem 1.5rem;
+}
+
+.colonne-droite {
+  width: 70%;
+  padding: 2rem 2.5rem;
+}
+
+/* ---------- Titres de rubriques ---------- */
+h2 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--turquoise);
+  margin-bottom: 1rem;
+}
+
+.colonne-droite h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--survol);
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+/* ---------- Colonne de gauche ---------- */
+/* Compétences et langues : nom à gauche, valeur à droite */
+.competences li,
+.langues li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.competences strong,
+.langues strong {
+  font-weight: 700;
+}
+
+.etoiles {
+  color: var(--turquoise);
+  letter-spacing: 2px;
+}
+
+/* Qualités et centres d'intérêt : puces carrées turquoise */
+.qualites li,
+.interets li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.qualites li::before,
+.interets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: var(--turquoise);
+}
+
+/* ---------- Colonne de droite ---------- */
+/* Texte du profil : première ligne indentée, texte justifié */
+.profil p {
+  text-indent: 2rem;
+  text-align: justify;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Formations, stages, expériences */
+.element {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.75rem;
+  border-left: 4px solid transparent; /* trait invisible, pour ne pas décaler au survol */
+}
+
+.element strong {
+  display: block;
+  font-weight: 700;
+}
+
+.element em {
+  font-size: 0.6875rem;
+}
+
+.date {
+  color: var(--turquoise);
+}
+
+/* Effet n°1 : trait vertical turquoise + fond gris au survol */
+.element:hover {
+  border-left-color: var(--turquoise);
+  background-color: var(--survol);
+}
+
+/* ---------- Pied de page ---------- */
+.cv-footer {
+  background-color: var(--turquoise);
+  color: var(--blanc);
+  text-align: center;
+  padding: 1.25rem 0;
+}
+
+.reseaux {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.reseaux img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Effet n°3 : l'opacité baisse légèrement au survol */
+.reseaux a:hover {
+  opacity: 0.8;
+}
+
+.maj {
+  font-size: 0.625rem;
+  font-style: italic;
+}
