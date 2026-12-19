@@ -4,8 +4,8 @@
 CV en ligne réalisé en HTML et CSS dans le cadre de ma formation de développeur web et web mobile.
 
 ## Technologies
-- HTML5
-- CSS3 (Flexbox)
+- HTML
+- CSS (Flexbox)
 - Polices : Lato (Google Fonts) et Raleway (@font-face)
 
 ## Structure
